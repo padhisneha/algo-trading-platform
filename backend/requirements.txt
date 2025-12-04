@@ -1,0 +1,49 @@
+# Core Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Firebase
+firebase-admin==6.4.0
+
+# Data Processing
+pandas==2.1.4
+numpy==1.26.3
+
+# Technical Analysis (using pandas-ta instead of ta-lib for easier Windows installation)
+# pandas-ta==0.3.14b
+# ta-lib==0.4.28
+
+# Technical Analysis - using ta (simpler alternative)
+ta==0.11.0
+
+# Scheduling
+APScheduler==3.10.4
+pytz==2024.1
+
+# HTTP Client
+httpx==0.26.0
+requests==2.31.0
+
+# Data Providers
+yfinance==0.2.35
+
+# LLM
+anthropic==0.18.1
+
+# Utilities
+python-dotenv==1.0.0
+python-dateutil==2.8.2
+
+# File Handling
+PyYAML==6.0.1
+
+# Encryption
+cryptography==42.0.0
+
+# Development
+pytest==7.4.4
+pytest-asyncio==0.23.3
+black==23.12.1
+ruff==0.1.11
