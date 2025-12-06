@@ -2,11 +2,6 @@
 Test script to verify setup
 """
 import sys
-from pathlib import Path
-
-# Add backend directory to Python path
-backend_dir = Path(__file__).parent
-sys.path.insert(0, str(backend_dir))
 
 print(f"Python version: {sys.version}")
 
@@ -68,7 +63,6 @@ except ImportError as e:
 
 print("\n✅ Testing custom indicators...")
 try:
-    # Direct import without 'backend' prefix
     from utils.indicators import sma, ema, rsi
     import pandas as pd
     
@@ -80,6 +74,16 @@ try:
     print(f"✅ RSI calculation works: {rsi_result.iloc[-1]:.2f}")
 except Exception as e:
     print(f"❌ Indicators: {e}")
+    import traceback
+    traceback.print_exc()
+
+print("\n✅ Testing configuration...")
+try:
+    from common.config import get_settings
+    settings = get_settings()
+    print(f"✅ Config loaded - Environment: {settings.ENV}")
+except Exception as e:
+    print(f"❌ Config: {e}")
     import traceback
     traceback.print_exc()
 

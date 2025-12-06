@@ -1,0 +1,63 @@
+# Data Fetcher Configuration
+
+# List of tickers to track (using symbols that work reliably)
+tickers:
+  - RELIANCE
+  - TCS
+  - INFY
+  - HDFCBANK
+  - ICICIBANK
+  - SBIN
+  - HINDUNILVR
+  - ITC
+  - BHARTIARTL
+  - KOTAKBANK
+  - LT
+  - AXISBANK
+  - ASIANPAINT
+  - MARUTI
+  - TITAN
+  - BAJFINANCE
+  - WIPRO
+  - HCLTECH
+  - NESTLEIND
+  - ULTRACEMCO
+
+# Data sources configuration
+data_sources:
+  primary: yahoo_finance
+  fallbacks:
+    - yahoo_finance
+  
+  # Rate limits (requests per minute)
+  rate_limits:
+    yahoo_finance: 60
+
+# Fetch intervals and durations
+intervals:
+  15min:
+    duration_days: 7    # Last 7 days
+    enabled: true
+  
+  1hr:
+    duration_days: 30   # Last 30 days
+    enabled: true
+  
+  1day:
+    duration_days: 365  # Last 1 year
+    enabled: true
+
+# Retry configuration
+retry:
+  max_attempts: 3
+  backoff_seconds: 5
+  backoff_multiplier: 2
+
+# Cleanup configuration
+cleanup:
+  enabled: true
+  # Delete data older than these days
+  retention_days:
+    15min: 30
+    1hr: 90
+    1day: 730

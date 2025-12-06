@@ -28,6 +28,7 @@ requests==2.31.0
 
 # Data Providers
 yfinance==0.2.35
+ratelimit==2.2.1
 
 # LLM
 anthropic==0.18.1
